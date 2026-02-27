@@ -198,6 +198,130 @@ const tools = {
             </div>
         `,
         init: () => {}
+    },
+
+    // Additional Office Tools
+    'word-counter': {
+        name: 'Word & Character Counter',
+        render: () => `
+            <div class="tool-section">
+                <label>Paste your text</label>
+                <textarea class="tool-textarea" id="wcInput" placeholder="Type or paste text here..." oninput="updateWordCount()"></textarea>
+            </div>
+            <div class="tool-section" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                <div style="background: var(--bg-tertiary); padding: 20px; border-radius: var(--radius-sm); text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--accent);" id="wcWords">0</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Words</div>
+                </div>
+                <div style="background: var(--bg-tertiary); padding: 20px; border-radius: var(--radius-sm); text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--accent);" id="wcChars">0</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Characters</div>
+                </div>
+                <div style="background: var(--bg-tertiary); padding: 20px; border-radius: var(--radius-sm); text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--accent);" id="wcCharsNoSpace">0</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">No Spaces</div>
+                </div>
+                <div style="background: var(--bg-tertiary); padding: 20px; border-radius: var(--radius-sm); text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--accent);" id="wcLines">0</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Lines</div>
+                </div>
+            </div>
+        `,
+        init: () => {}
+    },
+
+    'list-sorter': {
+        name: 'List Sorter',
+        render: () => `
+            <div class="tool-section">
+                <label>Input List (one item per line)</label>
+                <textarea class="tool-textarea" id="sortInput" placeholder="Apple&#10;Banana&#10;Cherry"></textarea>
+            </div>
+            <div class="tool-row">
+                <button class="tool-btn" onclick="sortList('asc')"><i class="fas fa-sort-alpha-down"></i> A-Z</button>
+                <button class="tool-btn secondary" onclick="sortList('desc')"><i class="fas fa-sort-alpha-up"></i> Z-A</button>
+                <button class="tool-btn secondary" onclick="sortList('random')"><i class="fas fa-random"></i> Random</button>
+                <button class="tool-btn secondary" onclick="reverseList()"><i class="fas fa-exchange-alt"></i> Reverse</button>
+            </div>
+            <div class="tool-section">
+                <label>Sorted Output</label>
+                <div class="tool-output" id="sortOutput">Sorted list will appear here...</div>
+                <div class="tool-actions">
+                    <button class="tool-btn" onclick="copyOutput('sortOutput')"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+            </div>
+        `,
+        init: () => {}
+    },
+
+    'duplicate-remover': {
+        name: 'Duplicate Remover',
+        render: () => `
+            <div class="tool-section">
+                <label>Input List (one item per line)</label>
+                <textarea class="tool-textarea" id="dupInput" placeholder="Apple&#10;Apple&#10;Banana&#10;Cherry&#10;Cherry"></textarea>
+            </div>
+            <div class="tool-row">
+                <button class="tool-btn" onclick="removeDuplicates(false)"><i class="fas fa-filter"></i> Remove Duplicates</button>
+                <button class="tool-btn secondary" onclick="removeDuplicates(true)"><i class="fas fa-filter"></i> Keep Only Duplicates</button>
+            </div>
+            <div class="tool-section">
+                <label>Result</label>
+                <div class="tool-output" id="dupOutput">Result will appear here...</div>
+                <div style="display: flex; gap: 20px; margin-top: 10px; color: var(--text-secondary);">
+                    <span>Original: <strong id="dupOriginalCount">0</strong></span>
+                    <span>Result: <strong id="dupResultCount">0</strong></span>
+                    <span>Removed: <strong id="dupRemovedCount">0</strong></span>
+                </div>
+            </div>
+        `,
+        init: () => {}
+    },
+
+    'url-encoder': {
+        name: 'URL Encoder/Decoder',
+        render: () => `
+            <div class="tool-section">
+                <label>Input Text</label>
+                <textarea class="tool-textarea" id="urlInput" placeholder="https://example.com/search?q=hello world"></textarea>
+            </div>
+            <div class="tool-row">
+                <button class="tool-btn" onclick="encodeURL()"><i class="fas fa-link"></i> Encode URL</button>
+                <button class="tool-btn secondary" onclick="decodeURL()"><i class="fas fa-unlink"></i> Decode URL</button>
+            </div>
+            <div class="tool-section">
+                <label>Output</label>
+                <div class="tool-output" id="urlOutput">Result will appear here...</div>
+                <div class="tool-actions">
+                    <button class="tool-btn" onclick="copyOutput('urlOutput')"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+            </div>
+        `,
+        init: () => {}
+    },
+
+    'random-picker': {
+        name: 'Random Picker',
+        render: () => `
+            <div class="tool-section">
+                <label>Enter Items (one per line)</label>
+                <textarea class="tool-textarea" id="pickerInput" placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"></textarea>
+            </div>
+            <div class="tool-section">
+                <label>How many to pick?</label>
+                <input type="number" class="tool-input" id="pickerCount" value="1" min="1" max="100" style="width: 100px;">
+                <label class="checkbox-item" style="margin-top: 10px;">
+                    <input type="checkbox" id="pickerUnique" checked>
+                    <span>Unique items only (no duplicates)</span>
+                </label>
+            </div>
+            <button class="tool-btn" onclick="pickRandom()"><i class="fas fa-dice"></i> Pick Random</button>
+            <div class="tool-section">
+                <label>Result</label>
+                <div class="tool-output" id="pickerOutput" style="font-size: 1.2rem; font-weight: 600;">Click pick to select...</div>
+            </div>
+        `,
+        init: () => {}
     }
 };
 
@@ -410,4 +534,109 @@ function showToast(msg) {
     toast.textContent = msg;
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 2000);
+}
+
+// Word Counter Functions
+function updateWordCount() {
+    const text = document.getElementById('wcInput').value;
+    document.getElementById('wcWords').textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+    document.getElementById('wcChars').textContent = text.length;
+    document.getElementById('wcCharsNoSpace').textContent = text.replace(/\s/g, '').length;
+    document.getElementById('wcLines').textContent = text ? text.split('\n').length : 0;
+}
+
+// List Sorter Functions
+function sortList(order) {
+    const input = document.getElementById('sortInput').value;
+    const output = document.getElementById('sortOutput');
+    let lines = input.split('\n').filter(l => l.trim());
+    
+    if (order === 'asc') {
+        lines.sort((a, b) => a.localeCompare(b));
+    } else if (order === 'desc') {
+        lines.sort((a, b) => b.localeCompare(a));
+    } else if (order === 'random') {
+        lines.sort(() => Math.random() - 0.5);
+    }
+    
+    output.textContent = lines.join('\n');
+    output.classList.add('has-content');
+}
+
+function reverseList() {
+    const input = document.getElementById('sortInput').value;
+    const output = document.getElementById('sortOutput');
+    const lines = input.split('\n');
+    output.textContent = lines.reverse().join('\n');
+    output.classList.add('has-content');
+}
+
+// Duplicate Remover Functions
+function removeDuplicates(keepOnlyDups) {
+    const input = document.getElementById('dupInput').value;
+    const output = document.getElementById('dupOutput');
+    const lines = input.split('\n');
+    const originalCount = lines.length;
+    
+    let result;
+    if (keepOnlyDups) {
+        const counts = {};
+        lines.forEach(line => counts[line] = (counts[line] || 0) + 1);
+        result = lines.filter(line => counts[line] > 1);
+        result = [...new Set(result)]; // Remove duplicates from result itself
+    } else {
+        result = [...new Set(lines)];
+    }
+    
+    output.textContent = result.join('\n');
+    output.classList.add('has-content');
+    document.getElementById('dupOriginalCount').textContent = originalCount;
+    document.getElementById('dupResultCount').textContent = result.length;
+    document.getElementById('dupRemovedCount').textContent = originalCount - result.length;
+}
+
+// URL Encoder Functions
+function encodeURL() {
+    const input = document.getElementById('urlInput').value;
+    const output = document.getElementById('urlOutput');
+    output.textContent = encodeURIComponent(input);
+    output.classList.add('has-content');
+}
+
+function decodeURL() {
+    const input = document.getElementById('urlInput').value;
+    const output = document.getElementById('urlOutput');
+    try {
+        output.textContent = decodeURIComponent(input);
+        output.classList.add('has-content');
+    } catch {
+        output.textContent = 'Invalid encoded URL';
+    }
+}
+
+// Random Picker Functions
+function pickRandom() {
+    const input = document.getElementById('pickerInput').value;
+    const count = parseInt(document.getElementById('pickerCount').value) || 1;
+    const unique = document.getElementById('pickerUnique').checked;
+    const output = document.getElementById('pickerOutput');
+    
+    const items = input.split('\n').filter(i => i.trim());
+    if (items.length === 0) return output.textContent = 'Enter some items first';
+    
+    if (unique && count > items.length) {
+        return output.textContent = `Cannot pick ${count} unique items from ${items.length}`;
+    }
+    
+    let result = [];
+    if (unique) {
+        const shuffled = [...items].sort(() => Math.random() - 0.5);
+        result = shuffled.slice(0, count);
+    } else {
+        for (let i = 0; i < count; i++) {
+            result.push(items[Math.floor(Math.random() * items.length)]);
+        }
+    }
+    
+    output.innerHTML = result.map((r, i) => `<div style="padding: 8px; background: var(--bg-tertiary); margin: 4px 0; border-radius: var(--radius-sm);">${i + 1}. ${r}</div>`).join('');
 }

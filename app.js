@@ -144,61 +144,69 @@ function getClipboardHistory() {
     return clipboardHistory;
 }
 
-// Articles Data
+// Articles Data - Full Content
 const articles = [
     {
         id: 1,
         title: 'Getting Started with Docker',
-        excerpt: 'Learn the basics of containerization and how to deploy your first Docker container.',
         category: 'Homelab',
         icon: '🐳',
-        readTime: '5 min',
-        date: '2024-01-15'
+        readTime: '8 min',
+        date: '2024-01-15',
+        excerpt: 'Learn the basics of containerization and how to deploy your first Docker container.',
+        content: `<h2>What is Docker?</h2><p>Docker is a platform for developing, shipping, and running applications in containers. Containers are lightweight, portable, and self-sufficient environments that package an application with all its dependencies.</p><h2>Installation</h2><pre><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh</code></pre><h2>Basic Commands</h2><ul><li><code>docker ps</code> - List running containers</li><li><code>docker images</code> - List downloaded images</li><li><code>docker run -d -p 80:80 nginx</code> - Run nginx</li></ul><h2>Docker Compose</h2><p>For multi-container applications, create a docker-compose.yml file to define your services and run them together.</p>`
     },
     {
         id: 2,
-        title: 'Excel Power User Tips',
-        excerpt: 'Advanced formulas, pivot tables, and automation techniques for spreadsheet mastery.',
+        title: 'Excel Power User Guide',
         category: 'Office',
         icon: '📊',
-        readTime: '8 min',
-        date: '2024-01-12'
+        readTime: '12 min',
+        date: '2024-01-12',
+        excerpt: 'Advanced formulas, pivot tables, and automation techniques for spreadsheet mastery.',
+        content: `<h2>Essential Shortcuts</h2><ul><li><strong>Ctrl + T</strong> - Create table</li><li><strong>Ctrl + Shift + L</strong> - Toggle filters</li><li><strong>F4</strong> - Repeat last action</li><li><strong>Ctrl + ;</strong> - Insert current date</li></ul><h2>XLOOKUP Formula</h2><p>Stop using VLOOKUP. XLOOKUP is superior:</p><pre><code>=XLOOKUP(A2, B2:B100, D2:D100, "Not found")</code></pre><h2>Pivot Tables</h2><p>Select data → Insert → PivotTable. Drag fields to Rows, Columns, and Values areas. Double-click value fields to change aggregation.</p>`
     },
     {
         id: 3,
-        title: 'Self-Hosting Your Password Manager',
-        excerpt: 'A complete guide to setting up Vaultwarden for secure password management.',
+        title: 'Self-Hosting Vaultwarden',
         category: 'Security',
         icon: '🔐',
-        readTime: '12 min',
-        date: '2024-01-10'
+        readTime: '15 min',
+        date: '2024-01-10',
+        excerpt: 'A complete guide to setting up Vaultwarden for secure password management.',
+        content: `<h2>What is Vaultwarden?</h2><p>Vaultwarden is a lightweight Bitwarden server written in Rust. Perfect for self-hosting your own password manager with all premium features free.</p><h2>Quick Start</h2><pre><code>docker run -d --name vaultwarden -v /vw-data/:/data/ -p 80:80 vaultwarden/server:latest</code></pre><h2>Backup Strategy</h2><p>Your passwords are critical. Back up the /data directory daily using automated scripts and store offsite.</p>`
     },
     {
         id: 4,
-        title: 'Regex Cheatsheet',
-        excerpt: 'Quick reference for regular expressions with examples and common patterns.',
+        title: 'Complete Regex Cheatsheet',
         category: 'Development',
         icon: '🔍',
-        readTime: '6 min',
-        date: '2024-01-08'
+        readTime: '10 min',
+        date: '2024-01-08',
+        excerpt: 'Quick reference for regular expressions with examples and common patterns.',
+        content: `<h2>Basic Characters</h2><ul><li><code>.</code> - Any character</li><li><code>\\w</code> - Word character</li><li><code>\\d</code> - Digit</li><li><code>\\s</code> - Whitespace</li></ul><h2>Common Patterns</h2><p><strong>Email:</strong> <code>^[\\w.-]+@[\\w.-]+\\.\\w{2,}$</code></p><p><strong>Phone:</strong> <code>^\\(?(\\d{3})\\)?[-.]?(\\d{3})[-.]?(\\d{4})$</code></p><h2>Flags</h2><p>g = global, i = case insensitive, m = multiline</p>`
     },
     {
         id: 5,
-        title: 'Home Network Security',
-        excerpt: 'Essential steps to secure your home network and protect your devices.',
+        title: 'Home Network Security Guide',
         category: 'Security',
         icon: '🛡️',
-        readTime: '10 min',
-        date: '2024-01-05'
+        readTime: '14 min',
+        date: '2024-01-05',
+        excerpt: 'Essential steps to secure your home network and protect your devices.',
+        content: `<h2>Router Security</h2><ul><li>Change default admin credentials</li><li>Keep firmware updated</li><li>Disable remote management</li><li>Use WPA3 or WPA2 encryption</li></ul><h2>Network Segmentation</h2><p>Create separate networks for primary devices, IoT devices, and guests. This isolates compromised devices.</p><h2>DNS Security</h2><p>Use secure DNS like Cloudflare (1.1.1.1) or Quad9 (9.9.9.9) for malware blocking and privacy.</p>`
     },
     {
         id: 6,
         title: 'API Design Best Practices',
-        excerpt: 'Guidelines for building robust, scalable, and developer-friendly APIs.',
         category: 'Development',
         icon: '🔌',
-        readTime: '7 min',
-        date: '2024-01-03'
+        readTime: '11 min',
+        date: '2024-01-03',
+        excerpt: 'Guidelines for building robust, scalable, and developer-friendly APIs.',
+        content: `<h2>Use Nouns, Not Verbs</h2><pre><code>// Bad: GET /getUsers
+// Good: GET /users</code></pre><h2>HTTP Methods</h2><ul><li>GET - Retrieve</li><li>POST - Create</li><li>PUT - Update</li><li>DELETE - Remove</li></ul><h2>Status Codes</h2><p>200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 500 Server Error</p>`
     }
 ];
 
@@ -232,21 +240,13 @@ function openArticle(id) {
     body.innerHTML = `
         <div class="article-full">
             <div style="font-size: 5rem; text-align: center; margin-bottom: 20px;">${article.icon}</div>
-            <div style="display: flex; gap: 20px; margin-bottom: 20px; color: var(--text-secondary);">
+            <div style="display: flex; gap: 20px; margin-bottom: 20px; color: var(--text-secondary); flex-wrap: wrap;">
                 <span><i class="fas fa-tag"></i> ${article.category}</span>
                 <span><i class="far fa-clock"></i> ${article.readTime}</span>
                 <span><i class="far fa-calendar"></i> ${article.date}</span>
             </div>
             <div style="line-height: 1.8; color: var(--text-secondary);">
-                <p style="margin-bottom: 20px;">${article.excerpt}</p>
-                <p style="margin-bottom: 20px;">This is a placeholder for the full article content. In a complete implementation, this would contain the full markdown-rendered article with images, code blocks, and detailed explanations.</p>
-                <h3 style="color: var(--text-primary); margin: 30px 0 15px;">Key Takeaways</h3>
-                <ul style="margin-left: 20px;">
-                    <li style="margin-bottom: 10px;">Important point number one about ${article.title}</li>
-                    <li style="margin-bottom: 10px;">Critical consideration for implementation</li>
-                    <li style="margin-bottom: 10px;">Best practices and recommendations</li>
-                    <li style="margin-bottom: 10px;">Common pitfalls to avoid</li>
-                </ul>
+                ${article.content}
             </div>
         </div>
     `;
